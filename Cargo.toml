@@ -14,7 +14,7 @@ documentation = "https://docs.rs/agtmls-lsp"
 readme = "README.md"
 keywords = ["lsp", "language-server", "agent", "skills", "security"]
 categories = ["development-tools", "text-editors"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 
 [lib]
 name = "agtmls_lsp"
