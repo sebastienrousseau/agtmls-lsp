@@ -97,6 +97,11 @@ can build an armed server and an unarmed one in the same process — which
 matters, because "what does this do with no rules?" is the question worth
 asking.
 
+## Implementation plan
+
+Family roadmap, scored audits and cross-repository milestones live in
+[`agtmls/docs/IMPLEMENTATION-PLAN.md`](https://github.com/sebastienrousseau/agtmls/blob/main/docs/IMPLEMENTATION-PLAN.md).
+
 ## Licence
 
 Apache-2.0 OR MIT.
