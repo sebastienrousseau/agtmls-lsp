@@ -1,0 +1,72 @@
+.\" SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+.\" SPDX-License-Identifier: MIT OR Apache-2.0
+.\" Written by hand: agtmls-lsp reads its own arguments. tests/man.rs
+.\" compares this page with the output of agtmls-lsp --help.
+.TH AGTMLS\-LSP 1 2026-12-31 "agtmls-lsp 0.0.36" "User Commands"
+.SH NAME
+agtmls-lsp \- check agent skills in your editor
+.SH SYNOPSIS
+.B agtmls\-lsp
+.br
+.B agtmls\-lsp
+.RB [ \-\-version | \-\-help ]
+.SH DESCRIPTION
+A skill is a directory with instructions for an AI agent, in a file
+SKILL.md.
+.B agtmls\-lsp
+helps an editor with that file: it reports dangerous content while you
+type, completes the fields at the top of the file, and offers changes
+that give the skill fewer rights.
+.PP
+You do not start it yourself: your editor starts it.
+Without an option it reads messages of the Language Server Protocol from
+the standard input and answers on the standard output, each with a
+.B Content\-Length
+header.
+In a terminal it seems to hang, because it waits for a message.
+.PP
+An argument that is not known is ignored.
+.SH OPTIONS
+.TP
+\fB\-\-version\fR, \fB\-V\fR
+Print the version and stop.
+.TP
+\fB\-\-help\fR, \fB\-h\fR
+Print a short help text and stop.
+.SH ENVIRONMENT
+.TP
+AGTMLS_SPEC
+The directory of a clone of
+<https://github.com/sebastienrousseau/agtmls\-spec>, which has the rules.
+Without it the server runs, but checks nothing and says so in the editor.
+.SH EXIT STATUS
+.TP
+.B 0
+The editor asked the server to shut down, the standard input ended, or
+the version or the help text was printed.
+.PP
+The server has no other status of its own.
+.SH EXAMPLES
+Set up Neovim with the plugin lspconfig:
+.PP
+.EX
+require('lspconfig.configs').agtmls = {
+  default_config = {
+    cmd = { 'agtmls\-lsp' },
+    filetypes = { 'markdown' },
+    root_dir = require('lspconfig.util').root_pattern('SKILL.md', '.git'),
+  },
+}
+require('lspconfig').agtmls.setup {}
+.EE
+.PP
+See that the server answers:
+.PP
+.EX
+$ printf \(aqContent\-Length: 44\er\en\er\en{"jsonrpc":"2.0","id":1,"method":"shutdown"}\(aq | agtmls\-lsp
+.EE
+.SH REPORTING BUGS
+Report a bug at <https://github.com/sebastienrousseau/agtmls\-lsp/issues>.
+.SH SEE ALSO
+.BR agtmls\-mcp (1),
+.BR agtmls\-rs (1)
