@@ -66,6 +66,9 @@
 cargo install agtmls-lsp
 ```
 
+Cargo cannot install the manual page. In a clone, `make install` puts the
+server and `man agtmls-lsp` under `/usr/local`, or under `PREFIX`.
+
 ### VS Code
 
 The thin extension in [`editors/vscode`](editors/vscode) spawns `agtmls-lsp`
